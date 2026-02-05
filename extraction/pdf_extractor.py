@@ -5,6 +5,7 @@ Extracción de texto y tablas de documentos PDF.
 """
 
 import io
+import time  # Agregado para medir tiempos
 from typing import Union
 import pdfplumber
 
@@ -60,11 +61,12 @@ class PDFExtractor:
         all_content = []
         
         for page_num, page in enumerate(pdf.pages, 1):
+            start_time = time.time()  # Inicio del tiempo por página
             page_content = f"\n=== PÁGINA {page_num} ===\n"
-            
+
             # Intentar extraer tablas primero
             tables = page.extract_tables()
-            
+
             if tables:
                 for table_idx, table in enumerate(tables):
                     self.tables.append(table)
@@ -75,11 +77,16 @@ class PDFExtractor:
                 text = page.extract_text()
                 if text:
                     page_content += text
-            
+
             self.pages_content.append(page_content)
             all_content.append(page_content)
-        
-        return "\n".join(all_content)
+
+            # Log de tiempo por página
+            print(f"Procesada página {page_num} en {time.time() - start_time:.2f} segundos")
+
+        result = "\n".join(all_content)
+        print("\n\u2705 Procesamiento completo. Generando JSON...")
+        return result
     
     def _format_table(self, table: list[list]) -> str:
         """

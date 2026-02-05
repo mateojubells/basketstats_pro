@@ -20,7 +20,7 @@ Aplicación web moderna para gestionar, analizar y visualizar estadísticas de e
 - ✅ **Extracción de PDFs**: Detecta y extrae box scores automáticamente
 - ✅ **Soporte CSV/Excel**: Identificación automática de columnas
 - ✅ **PDFs Multipágina**: Procesa múltiples partidos en un documento
-- ✅ **LLM Integration**: Google Gemini 2.5 Flash para interpretación de datos complejos
+- ✅ **LLM Integration**: Ollama Local (Llama 3.2) para interpretación de datos complejos
 - ✅ **Validación en Tiempo Real**: Detecta errores antes de guardar
 
 ### 🎯 Staging Area Inteligente
@@ -44,7 +44,7 @@ Aplicación web moderna para gestionar, analizar y visualizar estadísticas de e
 | **Frontend** | Streamlit 1.53.1 |
 | **Backend/DB** | Supabase (PostgreSQL) |
 | **Autenticación** | Supabase Auth (gotrue) |
-| **AI/LLM** | Google Gemini 2.5 Flash |
+| **AI/LLM** | Ollama Local (Llama 3.2) |
 | **PDF Processing** | pdfplumber |
 | **Data Processing** | Pandas, NumPy |
 | **Fuzzy Matching** | RapidFuzz |
@@ -81,7 +81,7 @@ basketstats-pro/
 ├── extraction/                # Pipeline de extracción
 │   ├── pdf_extractor.py       # Extracción de PDFs
 │   ├── csv_handler.py         # Procesamiento de CSVs
-│   ├── llm_processor.py       # Procesamiento con Gemini
+│   ├── llm_processor.py       # Procesamiento con Ollama (Llama 3.2)
 │   ├── prompts.py             # Prompts optimizados para LLM
 │   └── preprocessor.py        # Normalización de datos
 │
@@ -120,7 +120,7 @@ basketstats-pro/
 - Python 3.11 o superior
 - Git
 - Cuenta en [Supabase](https://supabase.com) (gratis)
-- API Key de [Google Cloud](https://console.cloud.google.com) (Gemini)
+- [Ollama](https://ollama.ai) instalado localmente con el modelo `llama3.1`
 
 ### Pasos de Instalación
 
@@ -155,12 +155,14 @@ La aplicación estará disponible en: **http://localhost:8501**
 2. En tu proyecto, ve a Settings → API
 3. Copia `Project URL` y `anon public key`
 
-### 2. Configurar Google API
+### 2. Configurar Ollama (LLM Local)
 
-1. Ve a [Google Cloud Console](https://console.cloud.google.com)
-2. Crea un nuevo proyecto
-3. Activa la API de Gemini
-4. Crea una clave de API
+1. Instala [Ollama](https://ollama.ai) siguiendo las instrucciones para tu SO
+2. Descarga el modelo Llama 3.2:
+   ```bash
+   ollama pull llama3.2
+   ```
+3. Verifica que Ollama esté corriendo en `http://localhost:11434`
 
 ### 3. Actualizar .env
 
@@ -175,9 +177,10 @@ Edita `.env`:
 SUPABASE_URL=https://your-project.supabase.co
 SUPABASE_KEY=eyJhbGciOiJIUzI1NiIs...
 
-# Google API
-GOOGLE_API_KEY=AIzaSyD...
-GOOGLE_MODEL=gemini-2.5-flash
+# Ollama (LLM Local)
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_MODEL=llama3.2
+OLLAMA_TEMPERATURE=0
 
 # Aplicación
 DEFAULT_USER_ID=00000000-0000-0000-0000-000000000001

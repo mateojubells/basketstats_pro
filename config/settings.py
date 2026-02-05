@@ -19,10 +19,11 @@ class SupabaseConfig(BaseModel):
     key: str = os.getenv("SUPABASE_KEY", "")
 
 
-class LLMConfig(BaseModel):
-    """Configuración del proveedor LLM."""
-    google_api_key: str = os.getenv("GOOGLE_API_KEY", "")
-    google_model: str = os.getenv("GOOGLE_MODEL", "gemini-2.5-flash")
+class OllamaConfig(BaseModel):
+    """Configuración de Ollama (LLM Local)."""
+    base_url: str = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+    model: str = os.getenv("OLLAMA_MODEL", "neural-chat:7b")
+    temperature: float = float(os.getenv("OLLAMA_TEMPERATURE", "0"))
 
 
 class AppConfig(BaseModel):
@@ -38,7 +39,7 @@ class Settings:
     
     def __init__(self):
         self.supabase = SupabaseConfig()
-        self.llm = LLMConfig()
+        self.ollama = OllamaConfig()
         self.app = AppConfig()
     
     def validate(self) -> tuple[bool, list[str]]:
@@ -50,8 +51,8 @@ class Settings:
         if not self.supabase.key:
             errors.append("SUPABASE_KEY no está configurado")
         
-        if not self.llm.google_api_key:
-            errors.append("GOOGLE_API_KEY no está configurado")
+        if not self.ollama.base_url:
+            errors.append("OLLAMA_BASE_URL no está configurado")
         
         return len(errors) == 0, errors
 

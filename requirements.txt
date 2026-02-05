@@ -7,9 +7,9 @@ streamlit>=1.32.0
 # Database
 supabase>=2.3.0
 
-# AI/LLM - Google Gemini
+# AI/LLM - Ollama (Local)
 langchain>=0.1.0
-langchain-google-genai>=0.0.6
+langchain-ollama>=0.1.0
 langchain-core>=0.1.0
 
 # PDF Processing

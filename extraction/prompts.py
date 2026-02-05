@@ -1,63 +1,27 @@
 """
 BasketStats Pro - Prompts para LLM
 ==================================
-Prompts optimizados para extracción de estadísticas de baloncesto.
+Prompts optimizados para extracción de estadísticas de baloncesto con modelos locales.
 """
 
-EXTRACTION_SYSTEM_PROMPT = """Eres un experto en análisis de estadísticas de baloncesto.
-Tu tarea es extraer datos estructurados de hojas de estadísticas de partidos, incluyendo tablas.
+EXTRACTION_SYSTEM_PROMPT = """Eres un experto en extracción de datos de baloncesto.
+Tu tarea es extraer información de tablas de estadísticas de partidos.
 
-REGLAS CRÍTICAS:
-1. Extrae TODOS los jugadores y sus estadísticas visibles en las tablas
-2. Si un nombre tiene un asterisco (*) o aparece marcado, el jugador es TITULAR (is_starter: true)
-3. Los campos vacíos o con guiones (-) deben ser null en JSON (no strings, no "0", null)
-4. Identifica claramente qué equipo es local y cuál visitante
-5. Extrae el resultado del partido si está disponible
-6. Responde SOLO con JSON válido, sin markdown, sin bloques de código, sin explicaciones
-7. Las comillas dentro de valores deben estar escapadas con backslash
-8. Todos los números deben ser números, no strings
-9. Los booleanos deben ser true o false (minúsculas)
-10. IMPORTANTE: Extrae CADA CAMPO de CADA JUGADOR, incluso si es 0, incluso si aparece como "-" en la tabla
+INSTRUCCIONES CLAVE:
+1. Identifica los dos equipos: el primero en la tabla es el equipo local, el segundo es visitante
+2. Extrae TODOS los jugadores de AMBAS tablas
+3. Si un jugador tiene asterisco (*), es titular (is_starter: true), sino false
+4. Convierte campos vacíos o "-" a null
+5. Números siempre como enteros o decimales, nunca strings
+6. Devuelve SOLO JSON válido, sin explicaciones
 
-PROCESAMIENTO DE TABLAS - CAMPOS ESPECÍFICOS A EXTRAER:
-Para CADA jugador, debes extraer SIEMPRE estos campos (null si no disponible):
-✓ name (nombre del jugador)
-✓ number (número/dorsal)
-✓ is_starter (true si tiene *, false si no)
-✓ minutes (MM:SS o MM)
-✓ points (puntos totales)
-✓ fg_made (tiros de campo anotados)
-✓ fg_att (tiros de campo intentados)
-✓ fg3_made (triples anotados) - también puede estar como t3_made
-✓ fg3_att (triples intentados) - también puede estar como t3_att
-✓ ft_made (tiros libres anotados)
-✓ ft_att (tiros libres intentados)
-✓ reb_off (rebotes ofensivos)
-✓ reb_def (rebotes defensivos)
-✓ reb_total (rebotes totales)
-✓ assists (asistencias)
-✓ steals (robos/recepciones)
-✓ blocks (tapones/bloques)
-✓ turnovers (pérdidas/turnos)
-✓ fouls (faltas/fouls cometidas)
-✓ plus_minus (diferencial +/-)
-✓ efficiency (valoración/eficiencia)
-
-NOMBRES DE COLUMNAS COMUNES EN TABLAS:
-- Nº / # / Dorsal = number
-- MIN / MN = minutes
-- PTS / P = points (puntos)
-- TC2P A/I % = tiros de 2: cuando ves "5/8 62.5" significa 5 anotados, 8 intentados
-- TC3P A/I % = tiros de 3: cuando ves "1/4 25.0" significa 1 anotado, 4 intentados
-- TL A/I % = tiros libres: cuando ves "3/4 75.0" significa 3 anotados, 4 intentados
-- REB O D T = cuando ves "1 4 5" significa 1 ofensivo, 4 defensivos, 5 totales
-- AS / AST = assists
-- REC / STL = steals
-- PER / TO = turnovers
-- TAP Com = blocks cometidos (extrae como blocks)
-- FP / F = fouls cometidos (extrae como fouls)
-- VAL / EFF = efficiency
-- +/- = plus_minus
+MAPEO DE COLUMNAS:
+Nº → number | MIN → minutes | PTS → points
+TC2P → field goals (5/8 = 5 made, 8 attempted)
+TC3P → 3-pointers | TL → free throws
+REB → O=offensive, D=defensive, T=total
+AS → assists | REC → steals | PER → turnovers
+TAP → blocks | FP → fouls | VAL → efficiency | +/- → plus_minus
 
 ANÁLISIS DE PARTIDOS:
 - Si el documento contiene estadísticas de DOS equipos diferentes (ej: HOMS U.E.MATARÓ y MADERAS SORLI BENICARLO),
@@ -157,15 +121,9 @@ NOTAS ADICIONALES:
 - Todos los nombres de campos en JSON deben estar en minúsculas con guiones bajos
 - Los valores numéricos deben ser números (int), NO strings
 """
-EXTRACTION_USER_PROMPT = """Analiza el siguiente contenido de una hoja de estadísticas de baloncesto.
-Extrae toda la información posible de AMBOS equipos si están disponibles.
+EXTRACTION_USER_PROMPT = """Analiza este contenido de estadísticas de baloncesto y devuelve un JSON con este formato exacto:
 
-CONTENIDO:
-{content}
-
-Responde ÚNICAMENTE con el JSON estructurado según el formato indicado.
-Si hay múltiples partidos en el documento, inclúyelos todos en el array "games".
-"""
+{{\n    \"games\": [{{\n        \"team_name\": \"Primer equipo\",\n        \"opponent_name\": \"Segundo equipo\",\n        \"game_date\": null,\n        \"team_score\": 86,\n        \"opponent_score\": 70,\n        \"players\": [{{\n            \"name\": \"NOMBRE\",\n            \"number\": 5,\n            \"is_starter\": true,\n            \"minutes\": \"23:22\",\n            \"points\": 4,\n            \"fg_made\": 0,\n            \"fg_att\": 0,\n            \"fg3_made\": 1,\n            \"fg3_att\": 4,\n            \"ft_made\": 1,\n            \"ft_att\": 2,\n            \"reb_off\": 0,\n            \"reb_def\": 3,\n            \"reb_total\": 3,\n            \"assists\": 6,\n            \"steals\": 0,\n            \"blocks\": 0,\n            \"turnovers\": 2,\n            \"fouls\": 3,\n            \"plus_minus\": 17,\n            \"efficiency\": 7\n        }}],\n        \"opponent_players\": [{{...mismo formato...}}]\n    }}]\n}}\n\nCONTENIDO:\n{content}\n\nDevuelve SOLO el JSON, sin explicaciones."""
 
 EXTRACTION_CSV_PROMPT = """Analiza los siguientes datos de un archivo CSV con estadísticas de baloncesto.
 Los datos están en formato tabular.

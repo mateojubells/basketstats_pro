@@ -1,14 +1,14 @@
 """
 BasketStats Pro - Procesador LLM
 ================================
-Procesamiento de texto usando LangChain con Google Gemini.
+Procesamiento de texto usando LangChain con Ollama (Local).
 """
 
 import json
 from typing import Optional
 from langchain_core.messages import SystemMessage, HumanMessage
 from langchain_core.language_models import BaseChatModel
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_ollama import ChatOllama
 
 from config.settings import settings
 from .prompts import (
@@ -20,18 +20,16 @@ from .prompts import (
 
 def get_llm() -> BaseChatModel:
     """
-    Obtiene el modelo LLM (Google Gemini).
-    Con JSON mode para respuestas estructuradas.
+    Obtiene el modelo LLM (Ollama Local).
+    Configurado para respuestas JSON estructuradas.
     
     Returns:
-        Instancia de ChatGoogleGenerativeAI
+        Instancia de ChatOllama
     """
-    return ChatGoogleGenerativeAI(
-        google_api_key=settings.llm.google_api_key,
-        model=settings.llm.google_model,
-        temperature=0,
-        max_tokens=40000,  # Aumentado para respuestas más completas
-        response_mime_type="application/json"  # Fuerza respuesta JSON
+    return ChatOllama(
+        model=settings.ollama.model,
+        temperature=settings.ollama.temperature,
+        base_url=settings.ollama.base_url
     )
 
 
@@ -106,7 +104,7 @@ class LLMProcessor:
     def _parse_json_response(self, content: str) -> dict:
         """
         Parser JSON ultra-robusto que reconstruye JSON incompleto.
-        Diseñado para Gemini Flash con respuestas potencialmente truncadas.
+        Diseñado para modelos locales con respuestas potencialmente truncadas.
         
         Args:
             content: Contenido de la respuesta (puede estar incompleto)
