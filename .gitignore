@@ -1,0 +1,137 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+env.bak/
+venv.bak/
+
+# IDE & Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+.project
+.pydevproject
+.settings/
+
+# Streamlit
+.streamlit/
+streamlit_config.toml
+
+# Cache directories
+.cache/
+.pytest_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Testing
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# IPython
+profile_default/
+ipython_config.py
+
+# Node (if needed)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+migrations_backup/
+
+# Uploads
+uploads/
+temp/
+tmp/
+
+# Documentation builds
+site/
+docs/_build/
+
+# Local testing files
+test_*.py
+test_files/
+sample_data/
+
+# IDE specific files
+.env.test
+.env.development.local
+.env.production.local
+
+# Miscellaneous
+*.bak
+*.tmp
+.vscode/settings.json
+.DS_Store
+Thumbs.db
+
+# Documentation/Migration files that are dev-only
+MIGRATION_UUID.md
+MIGRATION_COMPLETE.md
+SOLUCIONAR_FK_ERROR.md
+SQL_SETUP_COMPLETE.sql
+SQL_SETUP_OPTION_B.sql
+ADD_RESULT_COLUMNS.sql
+setup_test_user.py
+validate_uuid_migration.py

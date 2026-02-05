@@ -1,0 +1,33 @@
+# BasketStats Pro - Dependencies
+# ================================
+
+# Frontend
+streamlit>=1.32.0
+
+# Database
+supabase>=2.3.0
+
+# AI/LLM - Google Gemini
+langchain>=0.1.0
+langchain-google-genai>=0.0.6
+langchain-core>=0.1.0
+
+# PDF Processing
+pdfplumber>=0.10.0
+pypdf>=4.0.0
+
+# CSV/Data Processing
+pandas>=2.1.0
+openpyxl>=3.1.0
+
+# Fuzzy Matching (más rápido que fuzzywuzzy)
+rapidfuzz>=3.6.0
+
+# Visualization
+plotly>=5.18.0
+
+# Environment Variables
+python-dotenv>=1.0.0
+
+# Utilities
+pydantic>=2.5.0
